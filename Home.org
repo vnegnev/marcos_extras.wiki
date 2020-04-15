@@ -1,0 +1,41 @@
+Welcome to the MaRCoS wiki!
+This will document the MaRCoS system, based largely on ocra with a custom server and GUI.
+
+* Introduction
+
+  MaRCoS is based on [[https://github.com/twitzelbos][Thomas Witzel]]'s open-source MRI platform, [[https://openmri.github.io/ocra/][ocra]]. 
+
+** Hardware 
+
+   The ocra hardware consists of a [[https://www.redpitaya.com/][Red Pitaya/StemLAB]] and a custom gradient DAC PCB, plus the amplifiers, coils etc that make up a simple MRI setup.
+
+   Ocra runs on both the [[https://www.redpitaya.com/Catalog/p20/stemlab-125-14-starter-kit][STEMlab 125-14]] and the [[https://www.redpitaya.com/Catalog/p52/stemlab-12288-16-sdr-kit-basic][STEMlab 122.88-16 SDR]] boards, but MaRCoS focuses on the STEMlab 122 due to its larger Zynq FPGA chip and 16-bit AC-coupled ADCs.
+
+   There is not yet a standard gradient DAC PCB in the ocra community.
+   Marcus Prier at the OVGU group has designed a PCB based around four [[https://www.analog.com/en/products/ad5781.html][AD5781 DACs]], which is currently undergoing testing.
+
+** FPGA firmware (HDL)
+
+   TODO
+
+** Software
+  
+   The ocra software consists of 
+
+   TODO
+
+* MaRCoS overview
+
+  This is not a fork of ocra, since MaRCoS aims to remain entirely compatible with future developments of the ocra hardware and Yocto-based Linux platform.
+  It only seeks to replace the existing server and GUI, and provide more user-facing documentation.
+  Longer-term, HDL and hardware advances in ocra and MaRCoS can be easily ported back and forth.
+
+* Relevant Github repositories
+
+  [[https://github.com/vnegnev/marcos_server][MaRCoS server]]
+
+* Setting MaRCoS up
+
+* Using MaRCoS
+
+* Project roadmap
