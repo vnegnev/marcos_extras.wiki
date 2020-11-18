@@ -227,7 +227,7 @@ Restart the RP to check if it received the IP as explained in the Arch Linux and
 ** 1.6.a. Installing the latest FPGA firmware and server (Linux method)
 
 
-   On your host, run
+   On your host (*your Linux/Windows desktop PC*), run
    #+BEGIN_SRC sh
    git clone https://github.com/vnegnev/marcos_extras.git -b BRANCH
    cd marcos_extras
