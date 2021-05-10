@@ -1,8 +1,8 @@
 #+TITLE: Gradient DACs
 
-The MaRCoS project uses the ocra hardware: a [[https://www.redpitaya.com/][Red Pitaya/STEMlab]], a gradient DAC board, and associated power supplies, amplifiers etc that are unique to each setup.
+The MaRCoS project is compatible with the ocra hardware: a [[https://www.redpitaya.com/][Red Pitaya/STEMlab]], a gradient DAC board, and associated power supplies, amplifiers etc that are unique to each setup.
 
-There are two options for the gradient DAC board: 
+There are two options for the gradient DAC board:
 
 - the OCRA1, designed by Marcus Prier at Otto von Guericke Universität (OVGU) for their tabletop scanner system ([[https://www.uni-magdeburg.de/Presse+_+Medien/Pressemitteilungen/PM+2019/September/PM+41_2019-p-77256.html][German press release]]).
 
@@ -13,7 +13,12 @@ Both Marcus Prier and Benjamin Menkuec have very kindly made their designs avail
 
 * RP header pinout
 
-  Currently there are no shared pins between the GPA-FHDO and OCRA1
+  Currently there are no shared pins between the GPA-FHDO and OCRA1.
+  The flocra header pinout is shown below: (image taken from [[https://marceluda.github.io/rp_lock-in_pid/img/redpitaya-extension-connectors.jpg][here]])
+
+  [[redpitaya-extension-connectors-flocra-edit.jpg]]
+
+  If you use the GPA-FHDO breakout board, the small "GPA-FHDO RP Adapter" PCB designed by Benjamin Menkuec already respects this pinout, and routes the two digital gate outputs to SMA connectors.
 
 * Comparison of OCRA1 and GPA-FHDO
 
@@ -46,7 +51,7 @@ Both Marcus Prier and Benjamin Menkuec have very kindly made their designs avail
 
 *** Fig. 1: OCRA1 Rev 2 PCB
 
-    [[OCRA1_Rev002_Img_annotated.jpg]]  
+    [[OCRA1_Rev002_Img_annotated.jpg]]
 
 *** Power
 
@@ -71,7 +76,7 @@ Both Marcus Prier and Benjamin Menkuec have very kindly made their designs avail
     Each channel also has a standard 1.26mm pin header from which these can be measured/debugged.
 
     SMA connector J21 is the RF input for the attenuator, and the attenuated RF is output to  BNC connector J22.
-  
+
     BNC connector J20 provides the debounced TX gate signal at 3.3V.
 
 *** Control
@@ -102,7 +107,7 @@ Both Marcus Prier and Benjamin Menkuec have very kindly made their designs avail
    The four rightmost BNC connectors are connected to the *buffered* output of each channel.
 
    [[vn_pcb_annotated.jpg]]
-  
+
 * GPA-FHDO
   [[GPA-FHDO_v1.2.jpg]]
 
@@ -111,7 +116,7 @@ Both Marcus Prier and Benjamin Menkuec have very kindly made their designs avail
 ** Connecting the GPA-FHDO to the STEMlab and power
 
    The SPI interface is a available on a rj45 connector and has the following pinout:
-   
+
    | Pin | Color        | Function |
    |-----+--------------+----------|
    |   1 | white/orange | GND      |

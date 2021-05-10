@@ -6,7 +6,7 @@ You'll need to set up the STEMlab software, set up your host to run the MaRCoS c
 * 1. Software setup on STEMlab
 
   This consists of
-  
+
   - flashing a pre-built Yocto image to an SD card
 
   - preparing a local network
@@ -70,7 +70,7 @@ Using, for example, the program [[https://win32-disk-imager.uptodown.com/windows
    You might want to verify the SD card contents as follows:
    #+BEGIN_SRC sh
    sudo dd bs=1M if=/dev/sdd of=test.img count=1113
-   sudo truncate --reference sdimage-bootpart-202004030120-mmcblk0.direct test.img   
+   sudo truncate --reference sdimage-bootpart-202004030120-mmcblk0.direct test.img
    md5sum sdimage-bootpart-202004030120-mmcblk0.direct test.img
    sudo rm test.img
    #+END_SRC
@@ -100,7 +100,7 @@ Using, for example, the program [[https://win32-disk-imager.uptodown.com/windows
    }
    #+END_SRC
 
-   and I start the server when working with the STEMlab using 
+   and I start the server when working with the STEMlab using
 
    #+BEGIN_SRC sh
    sudo systemctl start dhcpd4.service
@@ -166,11 +166,11 @@ See, the isc-dhcp-server service is running correctly
 
 Restart the RP to check if it received the IP as explained in the Arch Linux and also heck that the PC (client) has an IP address in the range of the RP (from 192.168.1.0 to 192.168.1.255).
 
-** 1.3.b. Preparing a local network (Windows method)   
+** 1.3.b. Preparing a local network (Windows method)
 
    [[http://dhcpserver.sourceforge.net/][Open DHCP Server]] is reported to work, but I haven't personally tried it.
    If you have successfully set it up, please update this wiki!
-   
+
    Another option is [[https://www.dhcpserver.de/cms/][DHCP Server for Windows]], which is user-friendly and also free:
 	- Download DCHP server for Windows.
 	- Configure it with the steps found at http://www.dhcpserver.de/cms/running_the_server/
@@ -229,7 +229,7 @@ Restart the RP to check if it received the IP as explained in the Arch Linux and
 
    On your host (*your Linux/Windows desktop PC*), run
    #+BEGIN_SRC sh
-   git clone https://github.com/vnegnev/marcos_extras.git -b BRANCH
+   git clone https://github.com/vnegnev/marcos_extras.git -b flocra
    cd marcos_extras
    ./marcos_setup.sh IP DEVICE
    # example: ./marcos_setup.sh 192.168.1.163 rp-122
@@ -237,11 +237,9 @@ Restart the RP to check if it received the IP as explained in the Arch Linux and
 
    where:
 
-   - BRANCH is =master= if you need a dead-set stable version, and =devel= if you're a typical user; until MaRCoS reaches its first stable release, the most up-to-date code is on =devel=.
-   
    - IP is the IP address of your STEMlab.
 
-   - DEVICE is your STEMlab hardware, either rp-122 or rp-125 .
+   - DEVICE is your STEMlab hardware, either rp-122 or rp-125 (use rp-122 for now - port TBA).
 
    *WARNING: if you are running the STEMlab on your institutional network, you should set up a password or other form of login security! Otherwise, automated bots can (and will) log into your STEMlab and mess with it.*
 
@@ -269,10 +267,10 @@ Restart the RP to check if it received the IP as explained in the Arch Linux and
    It's convenient to be able to use the Internet from the STEMlab directly, e.g. to work on Git repos.
    This is easy to set up if you have a Linux host.
 
-   I've followed the [[https://wiki.archlinux.org/index.php/Internet_sharing][Arch wiki guide]] to set this up on my host; your distribution may require slightly different steps.  
+   I've followed the [[https://wiki.archlinux.org/index.php/Internet_sharing][Arch wiki guide]] to set this up on my host; your distribution may require slightly different steps.
 
 *** Prerequisites
-   
+
    - =iptables= is installed (your Linux distro may already have it)
    - You have an =ssh= connection open to the STEMlab
 
@@ -285,9 +283,9 @@ Restart the RP to check if it received the IP as explained in the Arch Linux and
 
    #+BEGIN_SRC sh
    sysctl net.ipv4.ip_forward=1
-   iptables -t nat -A POSTROUTING -o enp0s20u3 -j MASQUERADE 
+   iptables -t nat -A POSTROUTING -o enp0s20u3 -j MASQUERADE
    iptables -A FORWARD -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
-   iptables -A FORWARD -i enp3s0 -o enp0s20u3 -j ACCEPT  
+   iptables -A FORWARD -i enp3s0 -o enp0s20u3 -j ACCEPT
    #+END_SRC
 
    You can see the names of your devices using =ip link=, or =ip addr= for full address information.
@@ -335,7 +333,7 @@ round-trip min/avg/max = 198.831/199.438/200.342 ms
 
   - Run =git clone https://github.com/vnegnev/marcos_client.git -b BRANCH=, where BRANCH is either =master= or =devel=.
     Until the system is in a stable state, you'll have access to the latest relatively-stable version on the =devel= branch.
-    Go into the =marcos_client= directory. 
+    Go into the =marcos_client= directory.
 
   - Duplicate the =local_config.py.example= file and name the copy =local_config.py= .
 
@@ -357,9 +355,9 @@ round-trip min/avg/max = 198.831/199.438/200.342 ms
   The plot that Python displays should look like [TODO]; if it is significantly different, there may be problems.
 
   You can rerun =test_loopback.py= and look at your gradient outputs. These should appear roughly as follows for the ocra1 board:
-  
+
   [TODO]
-  
+
   And for the GPA-FHDO:
 
   [TODO]
@@ -371,5 +369,5 @@ round-trip min/avg/max = 198.831/199.438/200.342 ms
   You can shut the STEMlab down either in its SSH terminal using =poweroff=, or running =ssh root@192.168.1.163 "poweroff"= (replace with your STEMlab's IP address)
   Wait a few seconds after the red light stops flashing, then power off or remove the USB supply.
 
-  *Warning:* Even if you don't see any harm initially, please avoid powering off the STEMlab without this step! 
+  *Warning:* Even if you don't see any harm initially, please avoid powering off the STEMlab without this step!
   SD card corruption can cause subtle and hard-to-diagnose bugs!
