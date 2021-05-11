@@ -1,0 +1,14 @@
+#+TITLE: Tutorial: write a simple MaRCoS sequence
+
+** Overview
+
+   In this tutorial, you'll write a simple MaRCoS test sequence, run it with the simulated server, and plot the simulated behaviour of the console.
+
+   It will take around 1--2 hours -- please ask for help if you get stuck.
+
+** Prerequisites
+
+   You should have completed the [[tut_sett_up_marcos_software][setting up the MaRCoS software]] tutorial, or otherwise prepared a working MaRCoS environment, and successfully run =test_flocra_model.py=.
+   This tutorial resumes from that point.
+
+**

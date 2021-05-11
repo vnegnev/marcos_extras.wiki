@@ -6,7 +6,9 @@ If you are interested in setting up MaRCoS or learning more, this wiki is for yo
 
 * Tutorials
 
-   These aim to teach you the basics of the MaRCoS system.
+   These aim to walk you through the basics of the MaRCoS system.
+
+   [[tut_set_up_marcos_software][Set up MaRCoS software libraries, and run the main unit tests (no hardware required!)]]
 
    [[tut_write_a_simple_sequence][Write and simulate a simple MaRCoS sequence (no hardware required!)]]
 

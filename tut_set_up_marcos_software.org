@@ -1,0 +1,122 @@
+#+TITLE: Tutorial: set up the MaRCoS software
+
+** Overview
+
+   In this tutorial, you'll set up the MaRCoS software environment, and run the main unit test suite.
+
+   Depending on your Linux experience and environment, it will take from 10 minutes to 3 hours -- please ask for help if you get stuck.
+
+** Prerequisites
+
+   You should be running an up-to-date desktop version of Linux, either natively, through an emulator or using WSL.
+   I use and enjoy Arch Linux.
+
+   You need the following packages.
+   The tutorial has only been tested against the versions listed, but earlier ones are likely to work fine.
+   You will, however, need a recent version of Verilator.
+
+   - python 3.9.4, scipy 1.6.3, matplotlib 3.4.1, python-msgpack 1.0.2
+
+   - Verilator 4.200, Git 2.31, CMake 3.20
+
+   You can install them all in Arch Linux with the following terminal command.
+   Depending on your Linux distribution, other dependencies (e.g. GCC) should be installed automatically.
+
+   #+begin_src sh
+     $ sudo pacman -S python python-scipy python-matplotlib python-msgpack verilator git cmake
+   #+end_src
+
+** Prepare the environment
+
+   Go to your home folder, and clone the =marcos_pack= repository:
+
+   #+begin_src sh
+     [vlad@arch-ssd ~]$ cd ~
+     [vlad@arch-ssd ~]$ git clone https://github.com/vnegnev/marcos_pack.git
+   #+end_src
+
+   Recursively clone the submodule repositories and update them: (*NOTE:* your commit hashes will not match those below)
+
+   #+begin_src sh
+     [vlad@arch-ssd marcos_pack]$ git submodule update --init --recursive --depth=3
+     Submodule 'flocra' (https://github.com/vnegnev/flocra.git) registered for path 'flocra'
+     ...... many lines ......
+     Submodule path 'marcos_server': checked out '4f7c1ae1160035a76e3a9edad688be90ecffdd1e'
+     [vlad@arch-ssd marcos_pack]$
+   #+end_src
+
+** Run the main unit tests
+
+   There are now multiple project folders:
+
+   #+begin_src sh
+     [vlad@arch-ssd marcos_pack]$ ls
+     flocra  flocra-pulseq  marcos_client  marcos_extras  marcos_server
+   #+end_src
+
+   Go into =marcos_client=, which contains most of the Python scripts you will use to interact with the system, and create a local configuration file, =local_config.py=:
+
+   #+begin_src sh
+     [vlad@arch-ssd marcos_pack]$ cd marcos_client/
+     [vlad@arch-ssd marcos_client]$ cp local_config.py.example local_config.py
+   #+end_src
+
+   Open =local_config.py= in a text editor, and fill in the values as follows (you will adjust them in the next tutorials to suit your hardware):
+
+   #+begin_src python
+     ip_address = "localhost"
+     port = 11111
+     fpga_clk_freq_MHz = 122.88
+
+     grad_board = "gpa-fhdo"
+
+     gpa_fhdo_current_per_volt = 2.5
+
+     import sys
+     sys.path.append('/home/vlad/marcos_pack/flocra-pulseq')
+   #+end_src
+
+   *Note:* make sure the =flocra-pulseq= path actually matches yours -- your username probably isn't =vlad=.
+
+   Now, go to =flocra= and prepare the simulator to be built.
+
+   #+begin_src sh
+     [vlad@arch-ssd marcos_client]$ cd ~/marcos_pack/flocra
+     [vlad@arch-ssd flocra]$ mkdir build
+     [vlad@arch-ssd flocra]$ cd build/
+     [vlad@arch-ssd build]$ cmake ../src/
+     -- The C compiler identification is GNU 10.2.0
+     -- The CXX compiler identification is GNU 10.2.0
+     ...... many lines ......
+     -- Executing Verilator...
+     -- Configuring done
+     -- Generating done
+     -- Build files have been written to: /home/vlad/marcos_pack/flocra/build
+     [vlad@arch-ssd build]$
+   #+end_src
+
+   Return to =marcos_client= and run the flocra unit tests.
+
+   #+begin_src sh
+     [vlad@arch-ssd build]$ cd ~/marcos_pack/marcos_client/
+     [vlad@arch-ssd marcos_client]$ python test_flocra_model.py
+     [ 18%] Building CXX object CMakeFiles/flocra_sim.dir/home/vlad/marcos_pack/marcos_server/src/hardware.cpp.o
+     [ 18%] Building CXX object CMakeFiles/flocra_sim.dir/flocra_model.cpp.o
+     [ 18%] Building CXX object CMakeFiles/flocra_sim.dir/flocra_sim_main.cpp.o
+     [ 25%] Building CXX object CMakeFiles/flocra_sim.dir/home/vlad/marcos_pack/marcos_server/src/iface.cpp.o
+     In file included from /usr/share/verilator/include/verilated.h:30,
+     ...... many lines ......
+	90 |     if (cpus < nThreads + 1) {
+	   |         ~~~~~^~~~~~~~~~~~~~
+     [ 87%] Linking CXX executable flocra_sim
+     [100%] Built target flocra_sim
+     flocra_sim: no process found
+     ............................................
+     ----------------------------------------------------------------------
+     Ran 44 tests in 15.267s
+
+     OK
+     [vlad@arch-ssd marcos_client]$
+   #+end_src
+
+   If you saw the *OK* message at the end, then congratulations - you have successfully set up the MaRCoS software!
