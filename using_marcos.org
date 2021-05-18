@@ -1,5 +1,9 @@
 #+TITLE: Using MaRCoS
 
+* MaRCoS Python API
+
+  
+
 * MaRCoS GUI
 
 ** Introduction
@@ -13,5 +17,3 @@
 ** Configuration
 
 ** Advanced features
-
-* MaRCoS command-line interface

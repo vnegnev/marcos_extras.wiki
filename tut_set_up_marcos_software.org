@@ -38,7 +38,7 @@
    Recursively clone the submodule repositories and update them: (*NOTE:* your commit hashes will not match those below)
 
    #+begin_src sh
-     [vlad@arch-ssd marcos_pack]$ git submodule update --init --recursive --depth=3
+     [vlad@arch-ssd marcos_pack]$ git submodule update --init --recursive
      Submodule 'flocra' (https://github.com/vnegnev/flocra.git) registered for path 'flocra'
      ...... many lines ......
      Submodule path 'marcos_server': checked out '4f7c1ae1160035a76e3a9edad688be90ecffdd1e'
@@ -113,7 +113,7 @@
      flocra_sim: no process found
      ............................................
      ----------------------------------------------------------------------
-     Ran 44 tests in 15.267s
+     Ran 47 tests in 15.367s
 
      OK
      [vlad@arch-ssd marcos_client]$

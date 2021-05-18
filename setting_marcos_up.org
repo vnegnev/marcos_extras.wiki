@@ -1,7 +1,9 @@
 #+TITLE: Setting MaRCoS up
 
-The STEMlab needs to be connected to power, Ethernet, a DAC board, and an RF amplifier/oscilloscope/etc.
-You'll need to set up the STEMlab software, set up your host to run the MaRCoS client, and run the server's unit tests to make sure everything's fine.
+The STEMlab needs to be connected to power, Ethernet, a gradient DAC board (see [[dacs][Gradient DACs]] for info), and an RF amplifier/oscilloscope/etc.
+You'll need to set up the STEMlab with the FPGA bitstream and MaRCoS server, set up your host to run the MaRCoS client software, and test the system to make sure everything's fine.
+Setting the system up will also introduce you to the project structure.
+Once you have set the system up, you can dive into the [[using_marcos][using MaRCoS]] information.
 
 * 1. Software setup on STEMlab
 

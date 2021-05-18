@@ -1,22 +1,22 @@
 #+TITLE: MaRCoS Wiki
 
 Welcome to the MaRCoS wiki.
-MaRCoS is a suite of hardware and software that turns the [[https://www.redpitaya.com/][Red Pitaya]] StemLAB 122.88 into an open-source MRI console.
+The MAgnetic Resonance COntrol System (MaRCoS) is a suite of hardware and software that turns the [[https://www.redpitaya.com/][Red Pitaya]] StemLAB 122.88 into an open-source MRI console.
 If you are interested in setting up MaRCoS or learning more, this wiki is for you!
 
 * Tutorials
 
-   These aim to walk you through the basics of the MaRCoS system.
+  These aim to walk you through the basics of the MaRCoS system.
 
-   [[tut_set_up_marcos_software][Set up MaRCoS software libraries, and run the main unit tests (no hardware required!)]]
+  [[tut_set_up_marcos_software][Set up MaRCoS software libraries, and run the main unit tests (no hardware required!)]]
 
-   [[tut_write_a_simple_sequence][Write and simulate a simple MaRCoS sequence (no hardware required!)]]
+  [[tut_write_simple_sequence][Write and simulate a simple MaRCoS sequence (no hardware required!)]]
 
-   [[tutorials/prepare_everything_for_marcos][Prepare the StemLAB hardware]]
+  [[tutorials/prepare_everything_for_marcos][Prepare the StemLAB hardware]]
 
-   [[tutorials/generating_rf_pulses][Generate some RF pulses with MaRCoS, and run a loopback test]]
+  [[tutorials/generating_rf_pulses][Generate some RF pulses with MaRCoS, and run a loopback test]]
 
-   [[tutorials/gpa_board][Connect a GPA board and generate some gradient voltages]]
+  [[tutorials/gpa_board][Connect a GPA board and generate some gradient voltages]]
 
 * How-to guides
 
@@ -25,10 +25,6 @@ If you are interested in setting up MaRCoS or learning more, this wiki is for yo
   [OLD] [[setting_marcos_up][Setting MaRCoS up]]
 
   [OLD] [[using_marcos][Using MaRCoS]]
-
-*
-
-The MAgnetic Resonance COntrol System consists of a few ma
 
 * Quick links
 
