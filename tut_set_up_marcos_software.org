@@ -9,13 +9,13 @@
 ** Prerequisites
 
    You should be running an up-to-date desktop version of Linux, either natively, through an emulator or using WSL.
-   I use and enjoy Arch Linux.
+   I use and enjoy Arch Linux, and run it both natively and under WSL.
 
    You need the following packages.
-   The tutorial has only been tested against the versions listed, but earlier ones are likely to work fine.
-   You will, however, need a recent version of Verilator.
+   The tutorial has been tested against the versions listed, but earlier versions will probably also work fine.
+   You may, however, need a recent version of Verilator.
 
-   - python 3.9.4, scipy 1.6.3, matplotlib 3.4.1, python-msgpack 1.0.2
+   - python 3.9.4, scipy 1.6.3, matplotlib 3.4.1, python-msgpack 1.0.2, PyQt5 5.15.4
 
    - Verilator 4.200, Git 2.31, CMake 3.20
 
@@ -23,7 +23,7 @@
    Depending on your Linux distribution, other dependencies (e.g. GCC) should be installed automatically.
 
    #+begin_src sh
-     $ sudo pacman -S python python-scipy python-matplotlib python-msgpack verilator git cmake
+     $ sudo pacman -S base-devel python-scipy python-matplotlib python-msgpack verilator cmake
    #+end_src
 
 ** Prepare the environment
@@ -38,6 +38,7 @@
    Recursively clone the submodule repositories and update them: (*NOTE:* your commit hashes will not match those below)
 
    #+begin_src sh
+     [vlad@arch-ssd ~]$ cd marcos_pack/
      [vlad@arch-ssd marcos_pack]$ git submodule update --init --recursive
      Submodule 'flocra' (https://github.com/vnegnev/flocra.git) registered for path 'flocra'
      ...... many lines ......
