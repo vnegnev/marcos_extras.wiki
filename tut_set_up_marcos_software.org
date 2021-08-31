@@ -121,3 +121,6 @@
    #+end_src
 
    If you saw the *OK* message at the end, then congratulations - you have successfully set up the MaRCoS software!
+
+   If any of the dots showed E or F, this means that the selftest failed.
+   See the [[guide_debugging_marcos_software][MaRCoS software debugging guide]] for some tips.
