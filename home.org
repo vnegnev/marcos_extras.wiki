@@ -22,6 +22,10 @@ If you are interested in setting up MaRCoS or learning more, this wiki is for yo
 
   These will help you complete specific tasks.
 
+  [[guide_debugging_marcos_software][Debugging the MaRCoS software environment]]
+
+  [[guide_halting_running_experiment][Halting a running MaRCoS experiment]]
+
   [OLD] [[setting_marcos_up][Setting MaRCoS up]]
 
   [OLD] [[using_marcos][Using MaRCoS]]
