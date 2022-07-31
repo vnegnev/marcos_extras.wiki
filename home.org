@@ -61,7 +61,7 @@ If you are interested in setting up MaRCoS or learning more, this wiki is for yo
 
 * Introduction
 
-  MaRCoS/flocra are based on [[https://github.com/twitzelbos][Thomas Witzel]]'s open-source MRI platform, [[https://openmri.github.io/ocra/][ocra]].
+  MaRCoS is a MR control system which handles the RF input/output and gradients, provides a low-level control library and a GUI. It was originally based on [[https://github.com/twitzelbos][Thomas Witzel]]'s open-source MRI platform, [[https://openmri.github.io/ocra/][ocra]], but has since diverged significantly. Please see [paper link to come] for an overview.
 
 ** Hardware
 
