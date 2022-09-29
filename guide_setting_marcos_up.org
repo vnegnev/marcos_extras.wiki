@@ -231,7 +231,7 @@ Restart the RP to check if it received the IP as explained in the Arch Linux and
 
    On your host (*your Linux/Windows desktop PC*), run
    #+BEGIN_SRC sh
-   git clone https://github.com/vnegnev/marcos_extras.git -b flocra
+   git clone https://github.com/vnegnev/marcos_extras.git
    cd marcos_extras
    ./marcos_setup.sh IP DEVICE
    # example: ./marcos_setup.sh 192.168.1.163 rp-122
@@ -241,13 +241,13 @@ Restart the RP to check if it received the IP as explained in the Arch Linux and
 
    - IP is the IP address of your STEMlab.
 
-   - DEVICE is your STEMlab hardware, either rp-122 or rp-125 (use rp-122 for now - port TBA).
+   - DEVICE is your STEMlab hardware, only rp-122 is supported (as of 29/09/2022)
 
    *WARNING: if you are running the STEMlab on your institutional network, you should set up a password or other form of login security! Otherwise, automated bots can (and will) log into your STEMlab and mess with it.*
 
 ** 1.6.b. Installing the latest FPGA firmware and server (Windows method)
 
-   Without at least a barebones Linux environment, I can't give much support - however you can probably use PuTTY/plink to run the steps in =marcos_setup.sh= manually.
+   Without at least a barebones Linux environment, we can't give much support - however you can probably use PuTTY/plink to run the steps in =marcos_setup.sh= manually.
    These are setting the STEMlab date/time, copying over the latest FPGA bitstream files and loading them, and copying/compiling the MaRCoS server.
    Please let me know if any of the steps in =marcos_setup.sh= are unclear.
 
@@ -327,27 +327,30 @@ round-trip min/avg/max = 198.831/199.438/200.342 ms
 
 * 2. Host setup and unit tests
 
-  You need to have a reasonably recent version of Python, Numpy and Scipy installed to run the tests.
+*Note:* you can automate most of this by following [[tut_set_up_marcos_software][Tutorial 1]].
+This gives you the steps in more detail.
 
-  - Make a new folder somewhere, called =marcos= or =ocra=. Clone all the repositories in the next steps into it.
+You need to have a reasonably recent version of Python, Numpy and Scipy installed to run the tests.
 
-  - Run =git clone https://github.com/lcbMGH/ocra-pulseq=.
+- Make a new folder somewhere, called =marcos=. Clone all the repositories in the next steps into it.
 
-  - Run =git clone https://github.com/vnegnev/marcos_client.git -b BRANCH=, where BRANCH is either =master= or =devel=.
-    Until the system is in a stable state, you'll have access to the latest relatively-stable version on the =devel= branch.
+- Run =git clone https://github.com/lcbMGH/ocra-pulseq=.
+
+- Run =git clone https://github.com/vnegnev/marcos_client.git -b BRANCH=, where BRANCH is =master= unless you know what you're doing.
     Go into the =marcos_client= directory.
 
-  - Duplicate the =local_config.py.example= file and name the copy =local_config.py= .
+- Duplicate the =local_config.py.example= file and name the copy =local_config.py= .
 
-  - Fill in your STEMlab's IP address, the absolute path to the =ocra-pulseq= library, and all the other parameters in =local_config.py= .
+- Fill in your STEMlab's IP address, the absolute path to the =ocra-pulseq= library, and all the other parameters in =local_config.py= .
 
-  - Run =python test_server.py= ; all the tests should pass if it connects correctly and the server is running on the STEMlab.
-    *Note:* Do not worry about the =mpack_error_type= messages that the server shows; these are deliberate.
-    *Note:* Several tests will be skipped; this is as intended. If there were no errors, then the system is fine.
+- Run =python test_server.py= ; all the tests should pass if it connects correctly and the server is running on the STEMlab.
+  If some tests fail, however, you can still proceed with this guide.
+  *Note:* Do not worry about the =mpack_error_type= messages that the server shows; these are deliberate.
+  *Note:* Several tests will be skipped; this is as intended. If there were no errors, then the system is fine.
 
-  If this worked, you can proceed.
+If this worked, you can proceed.
 
-* 3. STEMlab loopback and gradient test
+* 3. [OLD, CURRENTLY NOT WORKING] STEMlab loopback and gradient test
 
   This test uses the [[https://github.com/lcbMGH/ocra-pulseq][ocra-pulseq]] library, written by Lincoln Craven-Brightman at MGH.
 

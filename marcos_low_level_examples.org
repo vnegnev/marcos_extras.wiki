@@ -1,6 +1,6 @@
-#+TITLE: Flocra examples
+#+TITLE: MaRCoS low-level examples
 
-The =flocra= branch of the =marcos_client= repo contains =examples.py=, with programming examples of how to use the Flocra experiment API directly without pulseq.
+The =marcos_client= repo contains =examples.py=, with programming examples of how to use the experiment API directly without pulseq.
 
 ** Common parameters
 
@@ -21,4 +21,4 @@ The =flocra= branch of the =marcos_client= repo contains =examples.py=, with pro
    This is contained in the =grad_echo= function.
    Arguments should be self-explanatory.
 
-   
+*TODO* Describe/document other examples
