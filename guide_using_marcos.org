@@ -1,8 +1,6 @@
-#+TITLE: Using MaRCoS
+#+TITLE: [TODO] Using MaRCoS
 
 * MaRCoS Python API
-
-  
 
 * MaRCoS GUI
 

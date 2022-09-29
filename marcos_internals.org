@@ -1,8 +1,10 @@
 #+TITLE: MaRCoS internals
 
+Last updated: 29/09/2022
+
 * Client-server communication protocol
-  
-  Latest protocol version: 0.2.5 (see the MaRCoS server's [[https://github.com/vnegnev/marcos_server/blob/master/src/version.hpp][version.hpp]] in case this is out of date)
+
+  Latest protocol version: 1.0.5 (see the MaRCoS server's [[https://github.com/vnegnev/marcos_server/blob/master/src/version.hpp][version.hpp]] in case this is out of date)
 
   The communication between client and server uses the [[https://msgpack.org][MessagePack]] protocol for encoding/decoding data.
   On the server it is built on the [[https://github.com/ludocode/mpack][MPack]] C library, on the client it uses Python [[https://pypi.org/project/msgpack/][msgpack]] (NOT python-msgpack).
@@ -11,11 +13,11 @@
 
    MessagePack is similar to JSON or XML: it's a way of encoding a nested hierarchy of data, whether it be strings, arrays of numbers, or general binary data.
    MaRCoS uses a subset of MessagePack.
-   
+
    There are two basic containers that the MaRCoS protocol uses.
    One is the array: each element can have a different type, like a list in Python and unlike a C/C++ array, and the elements have a numerical index.
    The other is the map: each element is made up of a key-value pair, like a Python dictionary or a C++ map, and each element is indexed by a descriptive string.
-   
+
    MessagePack allows you to nest these; e.g. one element of an array or a map might point to a deeper array/map.
 
 ** Packet structure
@@ -44,7 +46,7 @@
     |   129 | server | reply          | error conditions; describing error state                                                                      |
 
 *** Requests or replies
-    
+
     This list is growing as functionality is added to the server.
     Each key is optional.
     The server interprets keys in the order listed in this table; i.e. if a packet has multiple keys, those from the top of this table are processed and executed first.

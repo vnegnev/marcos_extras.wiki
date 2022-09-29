@@ -1,7 +1,7 @@
 #+TITLE: MaRCoS Wiki
 
 Welcome to the MaRCoS wiki.
-The MAgnetic Resonance COntrol System (MaRCoS) is a suite of hardware and software that turns the [[https://www.redpitaya.com/][Red Pitaya]] SDRLab 122.88 into an open-source MRI console.
+The MAgnetic Resonance COntrol System (MaRCoS) is a suite of hardware and software that turns the [[https://www.redpitaya.com/][Red Pitaya]] SDRlab 122-16 into an open-source MRI console.
 If you are interested in setting up MaRCoS or learning more, this wiki is for you!
 
 * Tutorials
@@ -12,7 +12,7 @@ These aim to walk you through the basics of the MaRCoS system.
 
 [[tut_write_simple_sequence][Write and simulate a simple MaRCoS sequence (no hardware required!)]]
 
-[[tutorials/prepare_everything_for_marcos][Prepare the SDRLab hardware]]
+[[tutorials/prepare_everything_for_marcos][Prepare the SDRlab hardware]]
 
 [[tutorials/generating_rf_pulses][Generate some RF pulses with MaRCoS, and run a loopback test]]
 
@@ -30,7 +30,7 @@ These will help you complete specific tasks.
 
 [Slightly out-of-date] [[guide_setting_marcos_up][Setting MaRCoS up]]
 
-[TODO] [[guide_using_marcos][Using MaRCoS]] (For now, see the tutorials)
+[TODO] [[guide_using_marcos][Using MaRCoS]] (For now, see the tutorials above)
 
 * Quick links
 
@@ -38,9 +38,9 @@ These will help you complete specific tasks.
 
 [[using_marcos][Using MaRCoS]]
 
-[[marcos_internals][MaRCoS internals]]
+[[dacs][Gradient DACs]], includes MaRCoS pinout diagram
 
-[[dacs][Gradient DACs]]
+[[marcos_internals][MaRCoS internals]]
 
 [[marcos_roadmap][MaRCoS roadmap]]
 
@@ -48,7 +48,7 @@ These will help you complete specific tasks.
 
 Delve into these to find information not included in the wiki.
 
-[[https://github.com/vnegnev/marcos_server][MaRCoS server]], the C++ application running on the SDRLab managing the hardware.
+[[https://github.com/vnegnev/marcos_server][MaRCoS server]], the C++ application running on the SDRlab managing the hardware.
 
 [[https://github.com/vnegnev/marcos_client][MaRCoS client]], a set of Python scripts to test and control the MaRCoS system, and simulate the hardware.
 
@@ -76,14 +76,12 @@ There are a few papers related to MaRCoS and its applications so far:
 
 ** Hardware
 
-The flocra hardware consists of a [[https://www.redpitaya.com/][Red Pitaya/StemLAB]] and a custom gradient DAC PCB, plus the amplifiers, coils etc that make up a simple MRI setup.
+The MaRCoS hardware consists of a [[https://www.redpitaya.com/][Red Pitaya SDRlab]] and a custom gradient DAC PCB, plus the amplifiers, coils etc that make up a simple MRI setup.
 
-Flocra runs on the [[https://www.redpitaya.com/Catalog/p52/stemlab-12288-16-sdr-kit-basic][STEMlab 122.88-16 SDR]] board, which was chosen over the [[https://www.redpitaya.com/Catalog/p20/stemlab-125-14-starter-kit][STEMlab 125-14]] due to its larger Zynq FPGA chip and 16-bit AC-coupled ADCs.
-If there is demand, it could easily be ported to the STEMlab-125, at the cost of some RX FIFO depth.
+MaRCoS runs on the [[https://redpitaya.com/sdrlab-122-16/][SDRlab 122-16 SDR]] board, which was chosen over the STEMlab 125-14 due to its larger Zynq FPGA chip and 16-bit AC-coupled ADCs.
+If there is demand, it could easily be ported to the STEMlab, at the cost of some RX FIFO depth.
 
-There is not yet a standard gradient DAC PCB in the ocra/flocra community.
-Marcus Prier at the OVGU group has designed a voltage-output PCB based around four [[https://www.analog.com/en/products/ad5781.html][AD5781 DACs]], called the OCRA1, which is currently undergoing testing.
-Benjamin Menkuec at FH Dortmund has designed a [[https://github.com/menkueclab/GPA-FHDO][current-output board]] using a [[https://www.ti.com/product/DAC80504][DAC80504 DAC]] and a built-in [[https://www.ti.com/product/ADS8684][ADS8684 ADC]] for auto-calibration.
+There is not yet a standard gradient DAC PCB in the ocra/MaRCoS community, and MaRCoS supports both Marcus Prier's OCRA1 and Benjamin Menkuec's GPA-FHDO.
 See the [[dacs][gradient DAC page]] for info.
 
 ** FPGA firmware (HDL)

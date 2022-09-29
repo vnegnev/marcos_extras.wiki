@@ -1,20 +1,20 @@
 #+TITLE: Gradient DACs
 
-The MaRCoS project is compatible with the ocra hardware: a [[https://www.redpitaya.com/][Red Pitaya/STEMlab]], a gradient DAC board, and associated power supplies, amplifiers etc that are unique to each setup.
+The MaRCoS hardware consists of a gradient DAC board, a Red Pitaya SDRlab 122-16, and associated power supplies, amplifiers etc that are unique to each setup.
 
 There are two options for the gradient DAC board:
 
-- the OCRA1, designed by Marcus Prier at Otto von Guericke Universität (OVGU) for their tabletop scanner system ([[https://www.uni-magdeburg.de/Presse+_+Medien/Pressemitteilungen/PM+2019/September/PM+41_2019-p-77256.html][German press release]]).
+- the [[https://zeugmatographix.org/ocra/2020/11/27/ocra1-spi-controlled-4-channel-18bit-dac-and-rf-attenutator/][OCRA1]], designed by Marcus Prier at Otto von Guericke Universität (OVGU) for their OCRA-based tabletop scanner system.
 
-- the GPA-FHDO, designed by Benjamin Menkuec at Fachhochschule Dortmund (FHDO) for teaching and research ([[https://github.com/menkueclab/GPA-FHDO][GitHub page]]).
+- the [[https://github.com/menkueclab/GPA-FHDO][GPA-FHDO]], designed by Benjamin Menkuec at Fachhochschule Dortmund (FHDO) for teaching and research applications.
 
+Both Marcus Prier and Benjamin Menkuec have very kindly made their designs available to the OCRA and MaRCoS communities, and all credit for the designs goes to them.
 See below for information about each board.
-Both Marcus Prier and Benjamin Menkuec have very kindly made their designs available to the ocra community, and all credit for the designs goes to them.
 
 * RP header pinout
 
   Currently there are no shared pins between the GPA-FHDO and OCRA1.
-  The flocra header pinout is shown below: (image taken from [[https://marceluda.github.io/rp_lock-in_pid/img/redpitaya-extension-connectors.jpg][here]])
+  The MaRCoS header pinout is shown below: (image taken from [[https://marceluda.github.io/rp_lock-in_pid/img/redpitaya-extension-connectors.jpg][here]])
 
   [[redpitaya-extension-connectors-flocra-edit.jpg]]
 
