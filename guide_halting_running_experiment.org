@@ -30,9 +30,9 @@ This is possible, but isn't yet (29/09/2022) automated.
 ** Detailed information
 
 The current version of the MaRCoS server is designed to execute all its instructions in one batch.
-It monitors the spare capacity of the flocra FPGA firmware's sequence BRAM, and keeps the BRAM filled while there is more of the sequence to run.
-This means that if the MaRCoS server is simply closed, the remaining instructions in the BRAM will still be run by the flocra firmware; this may take a long time.
-To overcome this, the firmware can be explicitly halted by the server before starting a new sequence; this is what the =halt_and_reset= flag of the Experiment class does; once a short sequence is run with this flag enabled, the flocra firmware interrupts its earlier sequence, completes the short one requested, and goes idle ready for new sequences.
+It monitors the spare capacity of the marga FPGA firmware's sequence BRAM, and keeps the BRAM filled while there is more of the sequence to run.
+This means that if the MaRCoS server is simply closed, the remaining instructions in the BRAM will still be run by the marga firmware; this may take a long time.
+To overcome this, the firmware can be explicitly halted by the server before starting a new sequence; this is what the =halt_and_reset= flag of the Experiment class does; once a short sequence is run with this flag enabled, the marga firmware interrupts its earlier sequence, completes the short one requested, and goes idle ready for new sequences.
 The =flush_old_rx= flag causes the server to throw away any old RX data that may have been acquired by the halted sequence (before it was halted).
 If for some reason the user still wants to view the old data, this flag can be left =False=.
 

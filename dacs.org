@@ -16,7 +16,7 @@ See below for information about each board.
   Currently there are no shared pins between the GPA-FHDO and OCRA1.
   The MaRCoS header pinout is shown below: (image taken from [[https://marceluda.github.io/rp_lock-in_pid/img/redpitaya-extension-connectors.jpg][here]])
 
-  [[redpitaya-extension-connectors-flocra-edit.jpg]]
+  [[redpitaya-extension-connectors-marcos-edit.jpg]]
 
   If you use the GPA-FHDO breakout board, the small "GPA-FHDO RP Adapter" PCB designed by Benjamin Menkuec already respects this pinout, and routes the two digital gate outputs to SMA connectors.
 

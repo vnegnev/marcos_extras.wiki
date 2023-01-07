@@ -9,40 +9,40 @@
 
 ** Building and testing the MaRCoS server manually
 
-   Open a terminal and go to the =flocra/build= folder:
+   Open a terminal and go to the =marga/build= folder:
 
    #+begin_src sh
-     ~ $ cd marcos_pack/flocra/build/
-     ~/marcos_pack/flocra/build $ make clean && make
+     ~ $ cd marcos_pack/marga/build/
+     ~/marcos_pack/marga/build $ make clean && make
      -- Executing Verilator...
      -- Configuring done
      -- Generating done
-     -- Build files have been written to: /home/vlad/marcos_pack/flocra/build
-     [  6%] Building CXX object CMakeFiles/flocra_sim.dir/flocra_sim_main.cpp.o
+     -- Build files have been written to: /home/vlad/marcos_pack/marga/build
+     [  6%] Building CXX object CMakeFiles/marga_sim.dir/marga_sim_main.cpp.o
      ... many lines...
-     [ 87%] Linking CXX executable flocra_sim
-     [100%] Built target flocra_sim
-     ~/marcos_pack/flocra/build $ fallocate -l 516KiB /tmp/marcos_server_mem
-     ~/marcos_pack/flocra/build $
+     [ 87%] Linking CXX executable marga_sim
+     [100%] Built target marga_sim
+     ~/marcos_pack/marga/build $ fallocate -l 516KiB /tmp/marcos_server_mem
+     ~/marcos_pack/marga/build $
    #+end_src
 
-   Start the flocra simulator, with no arguments:
+   Start the marga simulator, with no arguments:
 
    #+begin_src sh
-~/marcos_pack/flocra/build $ ./flocra_sim
-MaRCoS server + FLOCRA sim model, Aug 31 2021 23:56:02
+~/marcos_pack/marga/build $ ./marga_sim
+MaRCoS server + MARGA sim model, Aug 31 2021 23:56:02
 Server version 1.0.5
 
-	 Usage: /home/vlad/marcos_pack/flocra/build/flocra_sim DUMPTYPE DUMPPATH(S)
+	 Usage: /home/vlad/marcos_pack/marga/build/marga_sim DUMPTYPE DUMPPATH(S)
 	 where DUMPTYPE (optional) is csv, fst or 'both', DUMPPATH (optional) is (are) non-default output file paths.
 	 Examples:
-		/home/vlad/marcos_pack/flocra/build/flocra_sim # (no dump files will be produced)
-		/home/vlad/marcos_pack/flocra/build/flocra_sim csv # (will dump to /home/vlad/marcos_pack/flocra/build/flocra_sim.csv)
-		/home/vlad/marcos_pack/flocra/build/flocra_sim csv /path/to/test.csv
-		/home/vlad/marcos_pack/flocra/build/flocra_sim fst # (will dump to /home/vlad/marcos_pack/flocra/build/flocra_sim.fst)
-		/home/vlad/marcos_pack/flocra/build/flocra_sim fst /path/to/test.fst
-		/home/vlad/marcos_pack/flocra/build/flocra_sim both # (will dump to /home/vlad/marcos_pack/flocra/build/flocra_sim.csv and /home/vlad/marcos_pack/flocra/build/flocra_sim.fst)
-		/home/vlad/marcos_pack/flocra/build/flocra_sim both /path/to/test.csv /path/to/test2.fst
+		/home/vlad/marcos_pack/marga/build/marga_sim # (no dump files will be produced)
+		/home/vlad/marcos_pack/marga/build/marga_sim csv # (will dump to /home/vlad/marcos_pack/marga/build/marga_sim.csv)
+		/home/vlad/marcos_pack/marga/build/marga_sim csv /path/to/test.csv
+		/home/vlad/marcos_pack/marga/build/marga_sim fst # (will dump to /home/vlad/marcos_pack/marga/build/marga_sim.fst)
+		/home/vlad/marcos_pack/marga/build/marga_sim fst /path/to/test.fst
+		/home/vlad/marcos_pack/marga/build/marga_sim both # (will dump to /home/vlad/marcos_pack/marga/build/marga_sim.csv and /home/vlad/marcos_pack/marga/build/marga_sim.fst)
+		/home/vlad/marcos_pack/marga/build/marga_sim both /path/to/test.csv /path/to/test2.fst
 
 	 Hit ctrl-c to halt the program.
    #+end_src
