@@ -12,11 +12,7 @@ These aim to walk you through the basics of the MaRCoS system.
 
 [[tut_write_simple_sequence][Write and simulate a simple MaRCoS sequence (no hardware required!)]]
 
-[[tutorials/prepare_everything_for_marcos][Prepare the SDRlab hardware]]
-
-[[tutorials/generating_rf_pulses][Generate some RF pulses with MaRCoS, and run a loopback test]]
-
-[[tutorials/gpa_board][Connect a GPA board and generate some gradient voltages]]
+[[guide_setting_marcos_up][Setting MaRCoS up]]
 
 * How-to guides
 
