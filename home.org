@@ -48,14 +48,11 @@ Delve into these to find information not included in the wiki.
 
 [[https://github.com/vnegnev/marcos_client][MaRCoS client]], a set of Python scripts to test and control the MaRCoS system, and simulate the hardware.
 
-[[https://github.com/OpenMRI/meta-openmri][meta-openmri]], a Yocto layer and guide to build the SD card image. Set up by [[https://github.com/mriphysicist][Danny Park]].
+[[https://github.com/OpenMRI/meta-openmri][meta-openmri]], a Yocto layer and guide to build the SD card image. Set up by [[https://github.com/mriphysicist][Danny Park]]. Note that the standard Red Pitaya image can also be used.
 
-[[https://github.com/vnegnev/flocra][flocra]] repo, containing the HDL, simulation model and utilities for MaRCoS developers.
+[[https://github.com/vnegnev/marga][MaRGA repo]], containing the HDL, simulation model and utilities for the FPGA firmware -- useful for MaRCoS developers.
 
-[TODO] flocra-pack repo, containing everything a typical user needs to quickly get started.
-
-[TODO] [[https://github.com/OpenMRI/ocra][Mainline ocra]] and the [[https://github.com/vnegnev/ocra][development fork targeting the STEMlab-122]]: contain the ocra HDL, server and client.
-The latter two are superceded in the MaRCoS project by the MaRCoS server and client, but they are a useful reference.
+[[https://github.com/vnegnev/marcos_pack][marcos-pack repo]], containing everything a typical user needs to quickly get started (see [[setting_marcos_up][Setting MaRCoS up]] for a step-by-step guide)
 
 * Introduction
 
@@ -64,7 +61,7 @@ It has significantly diverged and no longer shares any code, however the hardwar
 
 There are a few papers related to MaRCoS and its applications so far:
 
-[[https://arxiv.org/abs/2208.01616][MaRCoS, an open-source electronic control system for low-field MRI]], a technical discussion of MaRCoS, its architecture and its hardware and software components.
+[[https://doi.org/10.1016/j.jmr.2023.107424][MaRCoS, an open-source electronic control system for low-field MRI]], a technical discussion of MaRCoS, its architecture and its hardware and software components (arXiv preprint [[https://arxiv.org/abs/2208.01616][here]]). Please see it for more technical detail.
 
 [[http://doi.org/10.1002/nbm.4825][Benchmarking the performance of a low-cost magnetic resonance control system at multiple sites in the open MaRCoS community]], a discussion of how the MaRCoS system works, who is using it and how.
 
@@ -77,51 +74,46 @@ The MaRCoS hardware consists of a [[https://www.redpitaya.com/][Red Pitaya SDRla
 MaRCoS runs on the [[https://redpitaya.com/sdrlab-122-16/][SDRlab 122-16 SDR]] board, which was chosen over the STEMlab 125-14 due to its larger Zynq FPGA chip and 16-bit AC-coupled ADCs.
 If there is demand, it could easily be ported to the STEMlab, at the cost of some RX FIFO depth.
 
-There is not yet a standard gradient DAC PCB in the ocra/MaRCoS community, and MaRCoS supports both Marcus Prier's OCRA1 and Benjamin Menkuec's GPA-FHDO.
+There is not yet a standard gradient DAC PCB in the MaRCoS community, and MaRCoS supports both Marcus Prier's OCRA1 and Benjamin Menkuec's GPA-FHDO.
 See the [[dacs][gradient DAC page]] for info.
 
 ** FPGA firmware (HDL)
 
-[OLD INFO] Ocra controls a single AC-coupled ADC input for sampling the MRI signal, a single DAC output for generating RF to drive the MRI coils, and digital outputs that control the gradient DACs.
-The ADC and DAC run at 122.88 MHz on the STEMlab 122.
+The MaRCoS FPGA firmware, [[https://github.com/vnegnev/marga][MaRGA]], controls two AC-coupled RF ADC inputs for sampling MRI signals, two AC-coupled RF DAC outputs to generate RF to drive the MRI coils, and a range of digital inputs and outputs for triggering and controlling external devices including the gradient DAC channels.
+The RF ADC and DAC run at 122.88 MHz on the SDRlab 122.
+The following is a brief overview; for more detail please see [[https://doi.org/10.1016/j.jmr.2023.107424][our paper]] describing the MaRCoS architecture.
 
-*** =micro_sequencer=
+*** Real-time I/O core
 
-[OLD INFO] The core of Ocra is a real-time pulse processor, =micro_sequencer=, which synchronously executes a custom program describing the MRI sequence you wish to run.
-This may include RF pulses, gradient operations, pauses, adjustments of the blanking bit and other peripherals, as well as data acquisition that begins and ends at specific times in the sequence.
-=micro_sequencer= has a custom instruction set for pulse sequencing, designed by Thomas Witzel; for the details, have a look at some [[https://github.com/openmri/ocra/tree/master/Applications/ocra/sequence][example sequences]] and the [[https://github.com/OpenMRI/ocra/blob/master/Applications/ocra/assembler.py][Python-based assembler]] written by Suma Anand.
-
-=micro_sequencer= is connected to the other Ocra peripherals, primarily the RX and TX digital signal processing chains labelled =rx_0= and =tx_0=, and the gradient DAC controllers =gradient_writerx=, =gradient_writery= and =gradient_writerz= (also =z2= in some but not all branches of the firmware).
+The core of MaRGA is a bank of parallel timed buffers, which can execute arbitrary outputs with arbitrary cycle-accurate timing.
+These are used to drive all of MaRGA's peripherals including the RF DAC numerically-controlled oscillators, I/Q envelopes and gradient DACs.
+The Python-based [[https://github.com/vnegnev/marcos_client/blob/master/marcompile.py][MaRCoS compiler]] can take Numpy arrays or CSV data and convert it into MaRGA instructions, which are fed to MaRGA by the [[https://github.com/vnegnev/marcos_server][MaRCoS server]].
 
 *** RX and TX chains
 
-[OLD INFO] Both the RX and TX chains share a central numerically-controlled oscillator (NCO), =nco_0=, which outputs a constant digital tone at a fixed frequency during the course of an MRI experiment.
-This is used in both the RX and TX chains to downconvert/upconvert data.
+The RX and TX chains can either share a numerically-controlled oscillator (NCO), or use independent NCOs to downconvert/upconvert data.
+The frequency and phase of the NCOs can be adjusted independently from the I/Q envelope data, allowing for more frequency agility than just modulating the envelope.
 
-The TX chain essentially plays a stream of I/Q samples from a local BRAM at an adjustable rate and depth, and multiplies (upconverts) these by the tone from =nco_0=.
-The BRAM, playback rate and playback depth are all controllable.
-The results are output to the DAC.
+The TX chain takes a stream of I/Q samples, each sample timed independently, and multiplies (upconverts) these by an NCO tone to create a stream of output samples to the DAC.
 
-The RX chain receives a stream of ADC samples and multiplies (downconverts) these by the tone from =nco_0=, to create a stream of I/Q samples.
-These go through a pair of CICs, whose output rate is adjustable from 1/25 to 1/8192 of the ADC sampling rate, and then through a fixed FIR filter [TODO: find out where the coefficients come from].
-The results are converted from fixed- to floating-point, and then stored in a FIFO for the server to read out.
-
-Currently there is no proper FIFO flow control, and the only information available to the server is how many samples have been written to the FIFO since the start of the pulse sequence (up to ~ 2^15).
+The RX chain operates in reverse: it receives a stream of ADC samples, multiplies (downconverts) them by an NCO tone, then filters the resultant I/Q samples through a pair of adjustable-rate CICs.
+The results are read by the MaRCoS server and sent back to the PC.
 
 *** Gradient DAC control
 
-TODO
+The two supported gradient DAC boards both operate through SPI, with different protocols and pinouts.
+Each DAC sample is serialised and sent through dedicated digital pins to the DAC boards.
+While the SPI update rate is limited by the DACs and the signal integrity through the connecting cables, the timing precision of each update is down to one cycle of the 122.88 MHz clock, like the TX signal.
+This allows for precise timing adjustment and latency compensation when required.
 
 *** Finding more information
 
-[OLD INFO] This just scratches the surface of the flocra firmware; there are many other cores, with subtle (and undocumented) details that are not worth concisely explaining here.
-
-If you wish to understand the details of the ocra HDL for yourself, you will need to become familiar with Xilinx Vivado and the general FPGA development toolchain.
-The ocra HDL is based on the approach, and many of the cores, developed by [[https://github.com/pavel-demin][Pavel Demin]], in particular those in the [[https://github.com/pavel-demin/red-pitaya-notes][Red Pitaya notes]] and [[https://github.com/pavel-demin/stemlab-sdr-notes][STEMlab SDR notes]] repos.
-Note that some parts of these repos, like ocra, are obsolete or no longer relevant; use them as a guide only.
+This was just a brief overview of the MaRGA design. If you wish to investigate and customise the FPGA firmware, you will need to become familiar with Xilinx Vivado and the general FPGA development toolchain.
+The MaRGA HDL project structure is based largely on the approach followed by [[https://github.com/pavel-demin][Pavel Demin]], in particular that in the [[https://github.com/pavel-demin/red-pitaya-notes][Red Pitaya notes]] and [[https://github.com/pavel-demin/stemlab-sdr-notes][STEMlab SDR notes]] repos.
+Note that some parts of these repos are obsolete or no longer relevant; use them as a guide only.
 
 ** Software
 
-[OLD INFO] The ocra software consists of
-
-TODO
+The MaRCoS hardware can be controlled using the [[https://github.com/vnegnev/marcos_client][MaRCoS client]].
+This can be used to compose sequences for the hardware, and returns arrays of ADC data for reconstruction by the user.
+For more information, have a look at the tutorials.
