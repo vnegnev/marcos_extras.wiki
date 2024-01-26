@@ -32,15 +32,13 @@ These will help you complete specific tasks.
 
 * Quick links
 
-[[setting_marcos_up][Setting MaRCoS up]]
+[Slightly out-of-date] [[guide_setting_marcos_up][Setting MaRCoS up]]
 
-[[using_marcos][Using MaRCoS]]
+[TODO] [[guideusing_marcos][Using MaRCoS]] (For now, see the tutorials above)
 
 [[dacs][Gradient DACs]], includes MaRCoS pinout diagram
 
 [[marcos_internals][MaRCoS internals]]
-
-[[marcos_roadmap][MaRCoS roadmap]]
 
 * Relevant Github repositories
 
