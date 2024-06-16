@@ -5,7 +5,7 @@
 Welcome to the MaRCoS wiki.
 The MAgnetic Resonance COntrol System (MaRCoS) is a suite of hardware and software that turns the [[https://www.redpitaya.com/][Red Pitaya]] SDRlab 122-16 into an open-source MRI console. If you are interested in setting up MaRCoS or learning more, this wiki is for you!
 
-Please see the [[MaRCoS MRI][https://github.com/marcos-mri]] organisation page for a short overview, publications and other details - over time the contents of this wiki will be moved to the organisation pages.
+Please see the [[https://github.com/marcos-mri][MaRCoS MRI]] organisation page for a short overview, publications and other details - over time the contents of this wiki will be moved to the organisation pages.
 
 * Tutorials
 
