@@ -27,6 +27,8 @@ These will help you complete specific tasks.
 
 [[guide_using_different_rx_and_tx_freqs][Using independent TX and RX frequencies]]
 
+[Under development] [[guide_using_multiple_sdrlabs][Setting up a MIMO system using multiple SDRLabs]]
+
 [Slightly out-of-date] [[guide_setting_marcos_up][Setting MaRCoS up]]
 
 [TODO] [[guide_using_marcos][Using MaRCoS]] (For now, see the tutorials above)

@@ -55,9 +55,9 @@ Using, for example, the program [[https://win32-disk-imager.uptodown.com/windows
    In the Linux terminal, I navigate to the image location, then use these commands to extract and write the image:
    #+BEGIN_SRC sh
    tar -xvf sdimage-bootpart-202004030120-mmcblk0.direct.tar.bz2
-   sudo dd if=./sdimage-bootpart-202004030120-mmcblk0.direct of=/dev/sdd bs=1M && sync
+   sudo dd if=./sdimage-bootpart-202004030120-mmcblk0.direct of=/dev/mmcblk0 bs=1M && sync
    #+END_SRC
-   where =/dev/sdd= is the SD card device; it may be different on your system.
+   where =/dev/mmcblk0= is the SD card device; it may be different on your system.
    Immediately after inserting your SD card, you can find out its device using =dmesg | tail= in the terminal.
    *BE SURE OF WHAT YOUR SD CARD DEVICE IS, OTHERWISE YOU COULD LOSE DATA ON YOUR HARD DRIVES - CHECK USING GPARTED OR SIMILAR IF YOU'RE UNSURE.*
    This should take around 3 to 5 minutes.
@@ -71,7 +71,7 @@ Using, for example, the program [[https://win32-disk-imager.uptodown.com/windows
 
    You might want to verify the SD card contents as follows:
    #+BEGIN_SRC sh
-   sudo dd bs=1M if=/dev/sdd of=test.img count=1113
+   sudo dd bs=1M if=/dev/mmcblk0 of=test.img count=1113
    sudo truncate --reference sdimage-bootpart-202004030120-mmcblk0.direct test.img
    md5sum sdimage-bootpart-202004030120-mmcblk0.direct test.img
    sudo rm test.img
