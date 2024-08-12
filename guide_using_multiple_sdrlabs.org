@@ -25,7 +25,9 @@ Fortunately, Red Pitaya produce an [[https://redpitaya.readthedocs.io/en/latest/
 Using custom FPGA firmware on the master SDRLab, the FPGA clock is forwarded differentially to two of the SATA expansion pins.
 By stripping the wires on one end of a SATA cable and connecting the wires to the clock header pins of a slave SDRLab, the master's clock can be forwarded to the slave.
 
-[Picture]
+[[mimo/overview01.jpg]]
+
+[[mimo/top01.jpg]]
 
 More slaves can be connected by daisy-chaining the output clock on the first slave's SATA connector to a second slave, and so on.
 This approach worsens the jitter of the clock (and thus the phase noise of the MRI system) due to its passing through the slave's FPGA, so is not ideal for more than a few slaves.
@@ -36,6 +38,16 @@ To drive more slave SDRLabs, the master clock can be forwarded to a clock distri
 The PCB can also be driven by an external clock source directly, and one of the 'slave' SDRLabs that the PCB drives can be treated as the master SDRLab for the purposes of this guide.
 
 [Diagram of approach of master SDRLab with multiple slaves + PCB, and external clock + multiple slaves with one master.]
+
+**** Detailed images of SATA cable connections
+One end of a SATA cable needs to be removed, along with its shield, to expose the inner wires. Once these are stripped, the ends can be soldered to pin headers or a connector as shown below. The connector or headers need to be plugged into the slave SDRLab as shown.
+
+[[mimo/detail01.jpg]]
+[[mimo/cable01.jpg]]
+[[mimo/cable02.jpg]]
+[[mimo/cable03.jpg]]
+[[mimo/cable04.jpg]]
+[[mimo/cable05.jpg]]
 
 *** Synchronising the start of a sequence across multiple SDRLabs
 
