@@ -2,7 +2,11 @@
 
 Last updated: 16/11/2024
 
-** Images of SATA cable connections
+* Master-slave setup
+
+To synchronise a master device (SDRLab 122.88) and a slave device (SDRLab 122.88, externally-clocked version), you need to have the following connections.
+
+** SATA cable connection
 One end of a SATA cable needs to be removed, along with its shield, to expose the inner wires. Once these are stripped, the ends can be soldered to pin headers or a connector as shown below. The connector or headers need to be plugged into the slave SDRLab as shown. NOTE: the polarity matters, since if it is incorrect, the trigger could jitter slightly by one clock cycle.
 
 [[mimo/detail01.jpg]]
@@ -12,10 +16,24 @@ One end of a SATA cable needs to be removed, along with its shield, to expose th
 [[mimo/cable04.jpg]]
 [[mimo/cable05.jpg]]
 
-** Images of trigger connection
+** Trigger connection
 
 The master provides a 'trigger out' signal on =DIO2_P=, and the slave accepts a trigger input on =DIO8_N=.
 
+[[mimo/trigger_pins.png]]
+
 [ *NOTE* this is inconsistent with both the Red Pitaya pinout diagram and the diagram on the 'DACs' page. This is still to be fixed.]
 
-On the master, connect a jumper wire to the pin shown
+On the master, connect a jumper wire to =DIO2_P= and run it to =DIO8_N= on the slave, as shown below:
+
+[[mimo/trigger_jumper_wire.jpg]]
+
+Your devices should be connected like this:
+
+[[mimo/trigger_cable01.jpg]]
+
+* Cross-loopback test
+
+If you are setting up the system and testing its synchronisation, connect the master and slave with two matching SMA-SMA cables (of identical type and length) to carry out cross-loopback testing:
+
+[[mimo/cross_loopback_connections.jpg]]

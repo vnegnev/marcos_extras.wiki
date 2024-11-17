@@ -9,7 +9,7 @@ It will take around 1--2 hours -- please ask for help if you get stuck.
 
 ** Prerequisites
 
-You should have completed the [[tut_sett_up_marcos_software][setting up the MaRCoS software]] tutorial, or otherwise prepared a working MaRCoS environment, and successfully run =test_marga_model.py=.
+You should have completed the [[tut_set_up_marcos_software][setting up the MaRCoS software]] tutorial, or otherwise prepared a working MaRCoS environment, and successfully run =test_marga_model.py=.
 
 You additionally need a GitHub account; follow the instructions at [[https://www.github.com]] to set one up.
 

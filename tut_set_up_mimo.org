@@ -1,0 +1,26 @@
+#+TITLE: Tutorial: set up MIMO and run the cross-loopback test
+
+Last updated: 16/11/2024
+
+** Overview
+
+In this tutorial, you'll set up two SDRLabs for MIMO use, and run a cross-loopback test both in simulation and on the hardware. You will view and diagnose the synchronisation between the SDRLabs and learn the issues that can occur. Next, you will use the MimoDevice class to automate the execution of MIMO sequences.
+
+This is a work-in-progress!
+
+** Prerequisites
+
+You have successfully run MaRCoS sequences on an SDRLab from your PC before, and understand how to manage your network settings and how to flash MaRCoS SD card images. MIMO usage is quite similar to single-device usage, but it is in active development, so it is helpful to work through this tutorial in an OS and development environment you have previously used for single-device work.
+
+You need a master device (SDRLab 122.88) and a slave device (SDRLab 122.88, externally-clocked version). Connect them up as described in [[guide_mimo_hardware][Hardware connections required for a MIMO setup]].
+
+** Clone the required repos and set up your environment
+
+| Repo name     | URL                                          | branch  |
+|---------------+----------------------------------------------+---------|
+| MaRCoS client | [[https://www.github.com/vnegnev/marcos_client]] | mimo    |
+| MaRCoS server | [[https://www.github.com/vnegnev/marcos_server]] | mimo    |
+| MaRCoS extras | [[https://www.github.com/vnegnev/marcos_extras]] | vn/mimo |
+| MaRGA         | [[https://www.github.com/vnegnev/marga]]     | mimo    |
+
+** Power on the devices and load the new images
