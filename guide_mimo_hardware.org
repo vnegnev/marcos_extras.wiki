@@ -1,0 +1,21 @@
+#+TITLE: Hardware connections required for a MIMO setup
+
+Last updated: 16/11/2024
+
+** Images of SATA cable connections
+One end of a SATA cable needs to be removed, along with its shield, to expose the inner wires. Once these are stripped, the ends can be soldered to pin headers or a connector as shown below. The connector or headers need to be plugged into the slave SDRLab as shown. NOTE: the polarity matters, since if it is incorrect, the trigger could jitter slightly by one clock cycle.
+
+[[mimo/detail01.jpg]]
+[[mimo/cable01.jpg]]
+[[mimo/cable02.jpg]]
+[[mimo/cable03.jpg]]
+[[mimo/cable04.jpg]]
+[[mimo/cable05.jpg]]
+
+** Images of trigger connection
+
+The master provides a 'trigger out' signal on =DIO2_P=, and the slave accepts a trigger input on =DIO8_N=.
+
+[ *NOTE* this is inconsistent with both the Red Pitaya pinout diagram and the diagram on the 'DACs' page. This is still to be fixed.]
+
+On the master, connect a jumper wire to the pin shown
