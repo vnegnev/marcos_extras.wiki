@@ -1,6 +1,6 @@
 #+TITLE: Tutorial: set up MIMO and run the cross-loopback test
 
-Last updated: 16/11/2024
+Last updated: 18/11/2024
 
 ** Overview
 
@@ -12,15 +12,245 @@ This is a work-in-progress!
 
 You have successfully run MaRCoS sequences on an SDRLab from your PC before, and understand how to manage your network settings and how to flash MaRCoS SD card images. MIMO usage is quite similar to single-device usage, but it is in active development, so it is helpful to work through this tutorial in an OS and development environment you have previously used for single-device work.
 
-You need a master device (SDRLab 122.88) and a slave device (SDRLab 122.88, externally-clocked version). Connect them up as described in [[guide_mimo_hardware][Hardware connections required for a MIMO setup]].
+You need a master device (SDRLab 122.88) and a slave device (SDRLab 122.88, externally-clocked version). Connect them up as described in [[guide_mimo_hardware][Hardware connections required for a MIMO setup]]. Also connect the SMA cables as shown for the cross-loopback test.
 
 ** Clone the required repos and set up your environment
+
+Make a new folder for MIMO tests, and clone each repo
 
 | Repo name     | URL                                          | branch  |
 |---------------+----------------------------------------------+---------|
 | MaRCoS client | [[https://www.github.com/vnegnev/marcos_client]] | mimo    |
 | MaRCoS server | [[https://www.github.com/vnegnev/marcos_server]] | mimo    |
 | MaRCoS extras | [[https://www.github.com/vnegnev/marcos_extras]] | vn/mimo |
-| MaRGA         | [[https://www.github.com/vnegnev/marga]]     | mimo    |
+| MaRGA         | [[https://www.github.com/vnegnev/marga]]         | mimo    |
 
-** Power on the devices and load the new images
+I.e. run the following:
+#+begin_src sh
+  mkdir mimo_tests
+  git clone https://www.github.com/vnegnev/marcos_client -b mimo
+  git clone https://www.github.com/vnegnev/marcos_server -b mimo
+  git clone https://www.github.com/vnegnev/marcos_extras -b vn/mimo  # this branch is currently large and slow to clone
+  git clone https://www.github.com/vnegnev/marga -b mimo
+#+end_src
+
+** Configure your devices
+
+The externally-clocked SDRLab will not run properly unless it is clocked by the master, so you should set the master up fully before setting up the slave on the network.
+
+Flash SD cards for the devices as usual, and give the master an IP address on your network. In the following blocks of code, replace 192.168.1.160 with your master device's IP, and 192.168.1.158 with your slave device's IP (once you assign it - after loading the master firmware).
+
+Load the MIMO firmware onto the master:
+
+#+begin_src sh
+  cd marcos_extras
+  ./marcos_setup.sh 192.168.1.160 rp-122
+
+  --------------------------------------------------------------------------------
+  Setting up MaRCoS on IP 192.168.1.160...
+  Setting date on the SDRLab based on the host date...
+  ... 2 minutes pass ...
+  [100%] Built target marcos_server
+  You can run the MaRCoS server by entering the following command:
+  ssh root@192.168.1.160 "~/marcos_server"
+  --------------------------------------------------------------------------------
+#+end_src
+
+Now the slave SDRLab will be clocked, and you can give it an IP address on your network. In the following, replace 192.168.1.158 with your slave device's IP.
+Once you can ping the slave and connect using SSH, load the firmware onto the slave like you did for the master:
+
+#+begin_src sh
+  ./marcos_setup.sh 192.168.1.158 rp-122
+
+  --------------------------------------------------------------------------------
+  Setting up MaRCoS on IP 192.168.1.158...
+  Setting date on the SDRLab based on the host date...
+  ... 2 minutes pass ...
+  [100%] Built target marcos_server
+  You can run the MaRCoS server by entering the following command:
+  ssh root@192.168.1.158 "~/marcos_server"
+  --------------------------------------------------------------------------------
+#+end_src
+
+Kill existing MaRCoS servers, and start the new MaRCoS server in the background on both devices:
+
+#+begin_src sh
+  ssh root@192.168.1.160 "killall marcos_server"
+  ssh root@192.168.1.160 "~/marcos_server >/dev/null 2>/dev/null &"
+  # Note: it'll be in the background - if there are errors, you won't see them.
+
+  ssh root@192.168.1.158 "killall marcos_server"
+  ssh root@192.168.1.158 "~/marcos_server >/dev/null 2>/dev/null &"
+  # Note: it'll be in the background - if there are errors, you won't see them.
+#+end_src
+
+** Run basic hardware tests
+
+Now you should be ready to run some tests. First, save =marcos_client/local_config.py.example= as =marcos_client/local_config.py= and set the IPs and ports of the master and slave, the FPGA-clock frequency, and the gradient board. Mine looks like this (stripped of newlines/comments):
+
+#+begin_src python
+  ip_address = "192.168.1.160"
+  port = 11111
+  ip_address_slave = "192.168.1.158"
+  port_slave = 11111
+  fpga_clk_freq_MHz = 122.88 # RP-122
+  grad_board = "gpa-fhdo"
+  gpa_fhdo_current_per_volt = 2.5
+#+end_src
+
+Now, run the unit tests:
+
+#+begin_src sh
+  cd marcos_client
+  python test_server.py
+
+  --------------------------------------------------------------------------------
+  s.s.s..s....ss.
+  ----------------------------------------------------------------------
+  Ran 15 tests in 1.554s
+
+  OK (skipped=6)
+  --------------------------------------------------------------------------------
+#+end_src
+
+[OPTIONAL] Test the marga model -- this will need Verilator, CMake etc.
+
+#+begin_src sh
+  mkdir ../marga/build
+  cd ../marga/build
+  cmake ../src
+  cd ../../marcos_client
+  python test_marga_model.py
+
+  --------------------------------------------------------------------------------
+  [  4%] Building CXX object CMakeFiles/marga_sim.dir/marga_sim_main.cpp.o
+  [  9%] Building CXX object CMakeFiles/marga_sim.dir/marga_model.cpp.o
+  [ 14%] Building CXX object CMakeFiles/marga_sim.dir/tmp/mimo_tests/marcos_server/src/hardware.cpp.o
+  ... 1 minute ...
+  [100%] Built target marga_sim
+  ................./tmp/mimo_tests/marcos_client/server_comms.py:64: RuntimeWarning: SERVER ERROR: gpa-fhdo gradient error; possibly missing samples
+  warnings.warn("SERVER ERROR: " + k, RuntimeWarning)
+  .....................................
+  ----------------------------------------------------------------------
+  Ran 54 tests in 16.302s
+
+  OK
+#+end_src
+
+** MIMO cross-loopback low-level tests
+
+*** Cross-loopback, single test
+
+Now comes the fun part! If you have configured the devices correctly, connected the clock and trigger, and connected the SMA cables according to the cross-loopback test diagram, you should be able to run the following:
+
+#+begin_src sh
+  cd marcos_client
+  python test_mimo_lowlevel.py
+
+  --------------------------------------------------------------------------------
+  Sequence repetition 0
+  Sequence repetition 1
+  /tmp/mimo_tests/marcos_client/server_comms.py:64: RuntimeWarning: SERVER ERROR: gpa-fhdo gradient error; possibly missing samples
+  warnings.warn("SERVER ERROR: " + k, RuntimeWarning)
+  ... 1 minute ...
+  Sequence repetition 39
+  /tmp/mimo_tests/marcos_client/server_comms.py:64: RuntimeWarning: SERVER ERROR: gpa-fhdo gradient error; possibly missing samples
+  warnings.warn("SERVER ERROR: " + k, RuntimeWarning)
+  /tmp/mimo_tests/marcos_client/server_comms.py:64: RuntimeWarning: SERVER ERROR: gpa-fhdo gradient error; possibly missing samples
+  warnings.warn("SERVER ERROR: " + k, RuntimeWarning)
+  --------------------------------------------------------------------------------
+#+end_src
+
+If all has gone well, you will see the following two plots.
+
+[[mimo/tut_set_up_mimo_fig1.jpg]]
+
+The sequence being run is a chain of RX windows, with a single TX pulse occurring off-centre in each window. The RX data is concatenated to create a single plot, but in reality the RX windows are occurring with gaps in between.
+
+The plot shows the real and imaginary components of the master's RX0 channel, and the slave's RX1 channel. It is similar to a regular loopback, except the master is receiving the slave's RF output and vice versa. If all has gone well, each pulse should have the same real and imaginary components - this shows that the clock and trigger are both being correctly forwarded and the master and slave are locked.
+
+[[mimo/tut_set_up_mimo_fig2.jpg]]
+
+This plot shows a more sensitive measure of how well the latency inherent in the master-slave trigger has been compensated. The top two subplots are simply the magnitudes of the received signals, which is useful for verifying that all the channels are working.
+
+The third subplot shows the difference between the magnitudes (blue) and the difference between the normalised magnitudes (orange). There are short spikes at the start and the end of each pulse, because there are delays inherent to the clock and trigger as well as the cables of less than one clock cycle, and they cannot be compensated entirely in hardware.
+
+Your spikes may vary slightly dependng on the exact cables you have used, their lengths etc. You can tune the latency by varying the =slave_trig_latency= argument to =test_single()= at the end of =test_mimo_lowlevel.py=. The other test properties can similarly be adjusted; if you have very long cables or suspect trigger issues, you may wish to increase =rx_gate_len= to hundreds or thousands of microseconds to locate the TX pulses. (You should correspondingly increase =rx_t= to avoid overflowing the RX FIFOs.)
+
+*** Cross-loopback, repeated persistent test
+
+If the previous test worked fine and you saw something similar to the plots above, you can try the repeated persistent test.
+
+Alter the code at the end of =test_mimo_lowlevel.py= to read:
+
+#+begin_src python
+  if __name__ == "__main__":
+    test_single_simulation = False
+    test_single_real = False
+    test_repeated_real = True
+#+end_src
+
+When you run the test, you will see a counter running up to 40 twice. If all has gone well, two plots will be produced:
+
+[[mimo/tut_set_up_mimo_fig3.jpg]]
+
+and
+
+[[mimo/tut_set_up_mimo_fig4.jpg]]
+
+Both of these plots are similar to Figure 1 of the previous section, but with quite different parameters - the RX windows are now 10ms long each, and the data from 40 trials is overlayed. Unlike the previous section, the x axis of the plots shows time rather than samples.
+
+The first plot shows what the data looks like without a shared trigger, merely relying on the OS and network to synchronise the devices. Zooming into the first peak, you can gauge the amount of inherent jitter between the devices:
+
+[[mimo/tut_set_up_mimo_fig5.jpg]]
+
+In my system, the time from the earliest to the latest pulse is around 800us; running more trials will show outliers. This is a useful gauge of the jitter between the master and slave's untriggered starting times, which helps decide two parameters:
+
+- how long should the master pause after it begins its sequence before triggering the slave, and
+
+- how long should the slave wait for a trigger after its sequence has begun before giving up (or should it wait forever).
+
+[TODO: add more discussion of the tradeoffs, or make a separate page]
+
+The second plot shows the data when a trigger is shared. If every trial has been triggered successfully, you will see the lines precisely overlap and barely see a difference unless you zoom in quite far:
+
+[[mimo/tut_set_up_mimo_fig6.jpg]]
+
+This plot is mainly for diagnosing the robustness of your trigger, once it has been set up. Any outliers will indicate that a trigger has not been correctly received, and that there is a a software or hardware problem with the system.
+
+*** Cross-loopback, repeated persistent test, high-level
+
+If the previous tests have all performed correctly, you can try out the higher-level API test.
+
+Run =mimo_devices.py= to obtain this plot:
+
+[[mimo/tut_set_up_mimo_fig7.jpg]]
+
+This is similar to the low-level test, but uses the =MimoDevice= API to run it. You can read the =test_mimo_devices()= function to see a simple example of a high-level MIMO sequence.
+
+
+** Further steps
+
+*** Using MimoDevice in your own experiments
+
+Here are some brief notes on writing your own MIMO sequences:
+
+- The MimoDevice class shares many arguments with the Device class. Arguments passed in directly through the constructor will be applied to every device in the MIMO system. If you want to assign unique arguments to each device, pass a list of dictionaries in through the =extra_args= argument.
+
+- The MimoDevice class's =run()= method will return a list of result tuples, each of which is returned from an individual Device's =run()=.
+
+- IP addresses and ports must be passed in two lists - there's _no_ automatic IP address selection, unlike Device, so if you wish to use =local_config.ip_address= you must manually pass it in.
+
+*** Pitfalls and bugs
+
+The MIMO features of MaRCoS are at an alpha stage of development, and bugs are both known and expected.
+
+You are likely to see issues if you:
+
+- Run very different sequences on the master and slaves - this will need adjustment of the trigger buffer times and possible extra delays to arrange the devices to finish at around the same time.
+
+- Run very long sequences - nothing over 20 seconds has yet been measured, and clock slips may occur
+
+- Operate in an electronically noisy environment - I have only tested the MIMO features under standalone conditions, without the SDRLabs running anything.
+
+Please post issues and bugs to GitHub or the Discord.

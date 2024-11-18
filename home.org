@@ -17,6 +17,8 @@ These aim to walk you through the basics of the MaRCoS system.
 
 [[guide_setting_marcos_up][Setting MaRCoS up]]
 
+[[tut_set_up_mimo][Set up a MIMO system and run some tests]]
+
 * How-to guides
 
 These will help you complete specific tasks.
