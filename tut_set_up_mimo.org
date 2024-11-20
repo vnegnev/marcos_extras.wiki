@@ -1,6 +1,6 @@
 #+TITLE: Tutorial: set up MIMO and run the cross-loopback test
 
-Last updated: 18/11/2024
+Last updated: 20/11/2024
 
 ** Overview
 
@@ -16,29 +16,48 @@ You need a master device (SDRLab 122.88) and a slave device (SDRLab 122.88, exte
 
 ** Clone the required repos and set up your environment
 
+Try the [[https://www.github.com/vnegnev/marcos_pack][marcos_pack]] method first, however if the =marcos_pack= repo is out-of-date the manual method will get the latest repo versions.
+
+*** =marcos_pack= method
+
+Clone the =mimo= branch of the =marcos_pack= repo and update its submodules (and the submodules of the child repos):
+
+#+begin_src sh
+  git clone https://www.github.com/vnegnev/marcos_pack.git -b mimo
+  git submodule update --init --recursive
+  cd marcos_pack
+#+end_src
+
+You should see all the necessary folders.
+
+*** Manual method
+
 Make a new folder for MIMO tests, and clone each repo
 
-| Repo name     | URL                                          | branch  |
-|---------------+----------------------------------------------+---------|
-| MaRCoS client | [[https://www.github.com/vnegnev/marcos_client]] | mimo    |
-| MaRCoS server | [[https://www.github.com/vnegnev/marcos_server]] | mimo    |
-| MaRCoS extras | [[https://www.github.com/vnegnev/marcos_extras]] | vn/mimo |
-| MaRGA         | [[https://www.github.com/vnegnev/marga]]         | mimo    |
+| Repo name     | URL                                          | branch |
+|---------------+----------------------------------------------+--------|
+| MaRCoS client | [[https://www.github.com/vnegnev/marcos_client]] | mimo   |
+| MaRCoS server | [[https://www.github.com/vnegnev/marcos_server]] | mimo   |
+| MaRCoS extras | [[https://www.github.com/vnegnev/marcos_extras]] | mimo   |
+| MaRGA         | [[https://www.github.com/vnegnev/marga]]         | mimo   |
 
 I.e. run the following:
+
 #+begin_src sh
   mkdir mimo_tests
   git clone https://www.github.com/vnegnev/marcos_client -b mimo
   git clone https://www.github.com/vnegnev/marcos_server -b mimo
-  git clone https://www.github.com/vnegnev/marcos_extras -b vn/mimo  # this branch is currently large and slow to clone
+  git clone https://www.github.com/vnegnev/marcos_extras -b mimo
   git clone https://www.github.com/vnegnev/marga -b mimo
 #+end_src
 
 ** Configure your devices
 
-The externally-clocked SDRLab will not run properly unless it is clocked by the master, so you should set the master up fully before setting up the slave on the network.
+*** Initial setup
 
-Flash SD cards for the devices as usual, and give the master an IP address on your network. In the following blocks of code, replace 192.168.1.160 with your master device's IP, and 192.168.1.158 with your slave device's IP (once you assign it - after loading the master firmware).
+The externally-clocked SDRLab will not run its FPGA image properly unless it is clocked by the master, so you should set the master up fully before setting up the slave on the network.
+
+Flash SD cards for the devices as usual (note that you can use the vanilla Red Pitaya image as well), and give the master an IP address on your network. In the following blocks of code, replace 192.168.1.160 with your master device's IP, and 192.168.1.158 with your slave device's IP (once you assign it - after loading the master firmware).
 
 Load the MIMO firmware onto the master:
 
@@ -72,6 +91,11 @@ Once you can ping the slave and connect using SSH, load the firmware onto the sl
   --------------------------------------------------------------------------------
 #+end_src
 
+You should see a single yellow LED light up on both the master and the slave -- this indicates that the slave is correctly clocked and its PLL is locked.
+If the clock from the master is halted, the LED will turn off, so this is a useful diagnostic. (You can check this by loading some old FPGA firmware onto the master, and confirming the LED's behaviour.)
+
+*** Server setup
+
 Kill existing MaRCoS servers, and start the new MaRCoS server in the background on both devices:
 
 #+begin_src sh
@@ -83,6 +107,8 @@ Kill existing MaRCoS servers, and start the new MaRCoS server in the background 
   ssh root@192.168.1.158 "~/marcos_server >/dev/null 2>/dev/null &"
   # Note: it'll be in the background - if there are errors, you won't see them.
 #+end_src
+
+You can also start the servers in the older way, by opening two dedicated terminals, SSH'ing in and running the server executables interactively.
 
 ** Run basic hardware tests
 

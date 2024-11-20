@@ -17,7 +17,7 @@ You may, however, need a fairly recent version of Verilator.
 
 - python 3.9.4, scipy 1.6.3, matplotlib 3.4.1, python-msgpack 1.0.2, PyQt5 5.15.4
 
-- Verilator 4.200, Git 2.31, CMake 3.20
+- Verilator 4.200, Git 2.31, CMake 3.27
 
 You can install them all in Arch Linux with the following terminal command.
 Depending on your Linux distribution, other dependencies (e.g. GCC) should be installed automatically.
