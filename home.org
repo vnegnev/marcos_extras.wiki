@@ -51,7 +51,9 @@ Delve into these to find information not included in the wiki.
 
 [[https://github.com/vnegnev/marcos_server][MaRCoS server]], the C++ application running on the SDRlab managing the hardware.
 
-[[https://github.com/vnegnev/marcos_client][MaRCoS client]], a set of Python scripts to test and control the MaRCoS system, and simulate the hardware.
+[[https://github.com/vnegnev/marcos_client][MaRCoS client]] a set of Python scripts to test and control the MaRCoS system, and simulate the hardware.
+
+[[https://github.com/vnegnev/marcos_fpga][MaRCoS FPGA bitstream]], a Vivado Tcl-based workflow to compile the MaRCoS bitstream. Works for the RP-122, partially works for the RP-125 but needs testing and fixes to the memory map [as of 02/2025 - please contact Vlad if more info is desired]. Follows the approach of [[https://github.com/pavel-demin/red-pitaya-notes][Pavel Demin]] and uses/adapts some of his utility scripts.
 
 [[https://github.com/OpenMRI/meta-openmri][meta-openmri]], a Yocto layer and guide to build the SD card image. Set up by [[https://github.com/mriphysicist][Danny Park]]. Note that the standard Red Pitaya image can also be used.
 
