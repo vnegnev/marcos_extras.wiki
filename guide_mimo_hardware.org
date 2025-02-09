@@ -26,11 +26,15 @@ The master provides a 'trigger out' signal on =DIO2_P=, and the slave accepts a 
 
 On the master, connect a jumper wire to =DIO2_P= and run it to =DIO8_N= on the slave, as shown below:
 
-[[mimo/trigger_jumper_wire.jpg]]
-
-Your devices should be connected like this:
-
 [[mimo/trigger_cable01.jpg]]
+
+** Ground connection
+
+As shown in the 'Trigger connection' diagram above, there are two ground pins at the top of the pin header where the triggers connect. Each device in your MIMO setup should be connected together through these, to avoid floating grounds affecting the reliability of the clocks.
+
+A chain of connections or a star ground are both fine.
+
+*Warning*: Do not rely on the RF connections to ground your devices, since they may be floating (depending on the device and channel). A dedicated ground connection should be used.
 
 * Cross-loopback test
 
